@@ -89,8 +89,19 @@ public class Dealer extends Player {
    * The player has choosen to take no more cards, it is the dealers turn.
    */
   public boolean stand() {
-    //TODO: implement me
-    return false;
-  }
+    if (deck == null) {
+      return false;
+    }
 
+    showHand();
+
+    while (hitRule.doHit(this)) {
+      // If hit fails, return false
+      if (!hit(this)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
 }
