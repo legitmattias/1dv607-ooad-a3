@@ -23,58 +23,50 @@ public class Player implements GameActionListener {
    * @param view The view to use.
    * @return True as long as the game should continue.
    */
+
+  /**
+   * Executes a single game action by updating the view and processing player input.
+   * <p>
+   * This method displays a welcome message, updates the view to reflect the current game state, 
+   * and waits for the player's next action. It processes only one action at a time, and 
+   * should be called repeatedly to continue the game flow. The returned boolean indicates 
+   * whether the game should continue or end based on player input.
+   * </p>
+   *
+   * @return {@code true} if the game should continue; {@code false} if the game should end.
+   */
   public boolean play() {
     view.displayWelcomeMessage();
+    updateView();
 
-    boolean keepPlaying = true;
-
-    while (keepPlaying) {
-      view.displayWelcomeMessage();
-      keepPlaying = view.getInputAndNotify();
-    }
-
-
-
-    // view.displayWelcomeMessage();
-
-    // view.displayDealerHand(game.getDealerHand(), game.getDealerScore());
-    // view.displayPlayerHand(game.getPlayerHand(), game.getPlayerScore());
-
-    // if (game.isGameOver()) {
-    //   view.displayGameOver(game.isDealerWinner());
-    // }
-
-    // int input = view.getInput();
-
-    // if (input == 'p') {
-    //   game.newGame();
-    // } else if (input == 'h') {
-    //   game.hit();
-    // } else if (input == 's') {
-    //   game.stand();
-    // }
-
-    // return input != 'q';
+    return view.getInputAndNotify();
   }
 
   @Override
   public void onNewGame() {
     game.newGame();
-    updateView();
   }
 
   @Override
   public void onHit() {
     game.hit();
-    updateView();
   }
 
   @Override
   public void onStand() {
     game.stand();
-    updateView();
   }
 
+  /**
+   * Updates the game view to reflect the current state of the game.
+   * <p>
+   * This method displays the dealer's and player's hands along with their scores.
+   * If the game is over, it also displays the game over message and the winner.
+   * </p>
+   * 
+   * <p>Intended to be called after every game action to ensure the view
+   * accurately represents the current game state.</p>
+   */
   private void updateView() {
     view.displayDealerHand(game.getDealerHand(), game.getDealerScore());
     view.displayPlayerHand(game.getPlayerHand(), game.getPlayerScore());
