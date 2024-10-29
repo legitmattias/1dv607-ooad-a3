@@ -1,9 +1,16 @@
 package view;
 
+import controller.GameActionListener;
+
 /**
  * Implements a Swedish console view.
  */
 public class SwedishView implements View {
+  private GameActionListener actionListener;
+
+  public void setGameActionListener(GameActionListener actionListener) {
+    this.actionListener = actionListener;
+  }
 
   /**
    * Shows a welcome message.
@@ -34,6 +41,28 @@ public class SwedishView implements View {
       System.out.println("" + e);
       return 0;
     }
+  }
+
+  /**
+   * Get input from user and notify game.
+   */
+  public boolean getInputAndNotify() {
+    int input = getInput();
+    switch(input) {
+      case 'p':
+        actionListener.onNewGame();
+        break;
+      case 'h':
+        actionListener.onHit();
+        break;
+      case 's':
+        actionListener.onStand();
+        break;
+      case 'q':
+        return false;
+    }
+
+    return true;
   }
 
   /**

@@ -1,5 +1,7 @@
 package view;
 
+import controller.GameActionListener;
+
 /**
  * Encapsulates the generic view functionality.
  */
@@ -16,6 +18,18 @@ public interface View {
    * @return the pressed character.
    */
   int getInput();
+
+  /**
+   * Set listener for user input.
+   *
+   * @param gameActionListener listener interface.
+   */
+  void setGameActionListener(GameActionListener gameActionListener);
+
+  /**
+   * Get user input and notify controller through an interface.
+   */
+  boolean getInputAndNotify();
 
   /**
    * Displays a card.

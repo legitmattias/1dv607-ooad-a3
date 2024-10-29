@@ -2,6 +2,7 @@ package controller;
 
 import model.Game;
 import view.EnglishView;
+import view.SwedishView;
 import view.View;
 
 /**
@@ -16,11 +17,17 @@ public class App {
   public static void main(String[] args) {
 
     Game g = new Game();
-    View v = new EnglishView(); // new SwedishView();
-    Player ctrl = new Player();
+    View v = new SwedishView(); // new SwedishView();
+    Player ctrl = new Player(g, v);
 
-    while (ctrl.play(g, v)) {
+    v.setGameActionListener(ctrl);
 
+    while (ctrl.play()) {
+      
     }
+
+    // v.displayWelcomeMessage();
+    // v.getInputAndNotify();
+
   }
 }
