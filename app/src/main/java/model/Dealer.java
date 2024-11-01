@@ -63,7 +63,7 @@ public class Dealer extends Player {
 
   /**
    * Checks if the dealer is the winner compared to a player.
-
+   *
    * @param player The player to check agains.
    * @return True if the dealer is the winner, false if the player is the winner.
    */

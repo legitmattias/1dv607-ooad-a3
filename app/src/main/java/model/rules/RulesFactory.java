@@ -23,6 +23,11 @@ public class RulesFactory {
     return new AmericanNewGameStrategy();
   }
 
+  /**
+   * Creates the rule to use when deciding winner.
+   *
+   * @return The rule to use.
+   */
   public EndGameStrategy getEndGameRule() {
     return new BasicEndGameStrategy();
   }
