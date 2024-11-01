@@ -48,7 +48,7 @@ public class SwedishView implements View {
    */
   public boolean getInputAndNotify() {
     int input = getInput();
-    switch(input) {
+    switch (input) {
       case 'p':
         actionListener.onNewGame();
         break;
@@ -60,6 +60,8 @@ public class SwedishView implements View {
         break;
       case 'q':
         return false;
+      default:
+        break;
     }
 
     return true;

@@ -11,18 +11,17 @@ public class Player implements GameActionListener {
   private Game game;
   private View view;
 
+  /**
+   * Constructs a new player with the specified game and view.
+   *
+   * @param game The game state.
+   * @param view The view to use.
+   */
   Player(Game game, View view) {
     this.game = game;
     this.view = view;
   }
 
-  /**
-   * Runs the play use case.
-
-   * @param game The game state.
-   * @param view The view to use.
-   * @return True as long as the game should continue.
-   */
 
   /**
    * Executes a single game action by updating the view and processing player input.

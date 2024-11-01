@@ -5,7 +5,10 @@ import model.Dealer;
 import model.Deck;
 import model.Player;
 
-
+/**
+ * The InternationalNewGameStrategy class implements the NewGameStrategy interface.
+ * It defines the rules for starting a new game of Blackjack according to International rules.
+ */
 class InternationalNewGameStrategy implements NewGameStrategy {
 
   public boolean newGame(Deck deck, Dealer dealer, Player player) {
