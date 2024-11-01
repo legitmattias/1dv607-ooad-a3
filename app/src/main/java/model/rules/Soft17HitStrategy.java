@@ -3,6 +3,12 @@ package model.rules;
 import model.Card;
 import model.Player;
 
+/**
+ * The Soft17HitStrategy class implements the HitStrategy interface. It defines
+ * a strategy for determining whether a dealer should hit based on the dealer's
+ * current score. In this strategy, the dealer will hit if their score is below a
+ * specified limit, unless the hand is a soft 17.
+ */
 public class Soft17HitStrategy implements HitStrategy {
   private static final int hitLimit = 17;
 

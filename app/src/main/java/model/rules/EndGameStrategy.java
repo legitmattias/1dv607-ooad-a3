@@ -9,7 +9,7 @@ public interface EndGameStrategy {
 
   /**
    * Checks if the player (dealer) wins the game.
-
+   *
    * @param dealer the dealer to check.
    * @param player the player to check.
    * @param maxScore the max limit.

@@ -1,5 +1,13 @@
 package controller;
 
+/**
+ * The GameActionListener interface defines the methods that must be implemented by any class
+ * that listens for game actions.
+ * <p>
+ * This interface defines methods for starting a new game, executing a "hit" action, and
+ * executing a "stand" action.
+ * </p>
+ */
 public interface GameActionListener {
   /**
    * Starts a new game by resetting the game state.
