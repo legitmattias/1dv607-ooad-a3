@@ -2,6 +2,7 @@ package controller;
 
 import model.Game;
 import view.EnglishView;
+import view.SwedishView;
 import view.View;
 
 /**
@@ -17,10 +18,12 @@ public class App {
 
     Game g = new Game();
     View v = new EnglishView(); // new SwedishView();
-    Player ctrl = new Player();
+    Player ctrl = new Player(g, v);
 
-    while (ctrl.play(g, v)) {
+    v.setGameActionListener(ctrl);
 
+    while (ctrl.play()) {
+      // TODO: Perhaps input pause in this while-loop?
     }
   }
 }

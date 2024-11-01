@@ -1,9 +1,16 @@
 package view;
 
+import controller.GameActionListener;
+
 /**
  * Implements an english console view.
  */
 public class EnglishView implements View {
+  private GameActionListener actionListener;
+
+  public void setGameActionListener(GameActionListener actionListener) {
+    this.actionListener = actionListener;
+  }
 
   /**
    * Shows a welcome message.
@@ -32,6 +39,26 @@ public class EnglishView implements View {
       System.out.println("" + e);
       return 0;
     }
+  }
+
+  @Override
+  public boolean getInputAndNotify() {
+    int input = getInput();
+    switch(input) {
+      case 'p':
+        actionListener.onNewGame();
+        break;
+      case 'h':
+        actionListener.onHit();
+        break;
+      case 's':
+        actionListener.onStand();
+        break;
+      case 'q':
+        return false;
+    }
+
+    return true;
   }
 
   public void displayCard(model.Card card) {
