@@ -6,9 +6,10 @@ import model.rules.NewGameStrategy;
 import model.rules.RulesFactory;
 
 /**
- * Represents a dealer player that handles the deck of cards and runs the game using rules.
+ * Represents a dealer player that handles the deck of cards and runs the game
+ * using rules.
  */
-public class Dealer extends Player {
+public class Dealer extends Player implements DealsCards {
 
   private Deck deck;
   private NewGameStrategy newGameRule;
@@ -17,7 +18,7 @@ public class Dealer extends Player {
 
   /**
    * Initializing constructor.
-
+   * 
    * @param rulesFactory A factory that creates the rules to use.
    */
   public Dealer(RulesFactory rulesFactory) {
@@ -27,9 +28,28 @@ public class Dealer extends Player {
     endGameRule = rulesFactory.getEndGameRule();
   }
 
+  @Override
+  public void dealToPlayer(boolean isShown, Player player) {
+    dealCardTo(isShown, player);
+  }
+
+  @Override
+  public void dealToDealer(boolean isShown) {
+    dealCardTo(isShown, this);
+  }
+
+  private void dealCardTo(boolean isShown, Player player) {
+    if (deck != null) {
+      Card.Mutable card = deck.getCard();
+      card.show(isShown);
+      player.dealCard(card);
+      // TODO: Notify observers here
+    }
+  }
+
   /**
    * Starts a new game if the game is not currently under way.
-
+   * 
    * @param player The player to play agains.
    * @return True if the game could be started.
    */
@@ -38,27 +58,25 @@ public class Dealer extends Player {
       deck = new Deck();
       clearHand();
       player.clearHand();
-      return newGameRule.newGame(deck, this, player);
+      return newGameRule.newGame(this, player);
     }
     return false;
   }
 
   /**
    * Gives the player one more card if possible. I.e. the player hits.
-
+   * 
    * @param player The player to give a card to.
    * @return true if the player could get a new card, false otherwise.
    */
   public boolean hit(Player player) {
-    if (deck != null && player.calcScore() < maxScore && !isGameOver()) {
-      Card.Mutable c;
-      c = deck.getCard();
-      c.show(true);
-      player.dealCard(c);
-
-      return true;
+    if (deck == null || player.calcScore() >= maxScore || isGameOver()) {
+      return false;
     }
-    return false;
+
+    dealCardTo(true, player);
+
+    return true;
   }
 
   /**
@@ -73,7 +91,7 @@ public class Dealer extends Player {
 
   /**
    * Checks if the game is over, i.e. the dealer can take no more cards.
-
+   * 
    * @return True if the game is over.
    */
   public boolean isGameOver() {

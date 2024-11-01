@@ -1,8 +1,6 @@
 package model.rules;
 
-import model.Card;
-import model.Dealer;
-import model.Deck;
+import model.DealsCards;
 import model.Player;
 
 /**
@@ -13,25 +11,12 @@ import model.Player;
  */
 class AmericanNewGameStrategy implements NewGameStrategy {
 
-  public boolean newGame(Deck deck, Dealer dealer, Player player) {
-    Card.Mutable c;
+  public boolean newGame(DealsCards dealer, Player player) {
+        dealer.dealToPlayer(true, player);
+        dealer.dealToDealer(true);
+        dealer.dealToPlayer(true, player);
+        dealer.dealToDealer(false);
 
-    c = deck.getCard();
-    c.show(true);
-    player.dealCard(c);
-
-    c = deck.getCard();
-    c.show(true);
-    dealer.dealCard(c);
-
-    c = deck.getCard();
-    c.show(true);
-    player.dealCard(c);
-
-    c = deck.getCard();
-    c.show(false);
-    dealer.dealCard(c);
-
-    return true;
+        return true;
   }
 }
