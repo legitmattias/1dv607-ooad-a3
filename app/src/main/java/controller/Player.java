@@ -20,6 +20,7 @@ public class Player implements GameActionListener {
   Player(Game game, View view) {
     this.game = game;
     this.view = view;
+    view.setGameActionListener(this);
   }
 
 
