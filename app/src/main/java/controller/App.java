@@ -20,7 +20,6 @@ public class App {
     Player ctrl = new Player(g, v);
 
     while (ctrl.play()) {
-      // TODO: Perhaps input pause in this while-loop?
     }
   }
 }

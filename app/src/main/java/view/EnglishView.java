@@ -13,6 +13,21 @@ public class EnglishView implements View {
   }
 
   /**
+   * Pauses the execution for a short period of time.
+   * This method causes the current thread to sleep for 2000 milliseconds (2
+   * seconds).
+   * If the thread is interrupted while sleeping, it will reset the interrupt
+   * status.
+   */
+  public void pause() {
+    try {
+      Thread.sleep(2000);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    }
+  }
+
+  /**
    * Shows a welcome message.
    */
   public void displayWelcomeMessage() {
@@ -25,7 +40,7 @@ public class EnglishView implements View {
 
   /**
    * Returns pressed characters from the keyboard.
-
+   * 
    * @return the pressed character.
    */
   public int getInput() {
@@ -43,6 +58,7 @@ public class EnglishView implements View {
 
   @Override
   public boolean getInputAndNotify() {
+    System.out.println("Type 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
     int input = getInput();
     switch (input) {
       case 'p':
@@ -72,6 +88,9 @@ public class EnglishView implements View {
   }
 
   public void displayDealerHand(Iterable<model.Card> hand, int score) {
+    for (int i = 0; i < 50; i++) {
+      System.out.print("\n");
+    }
     displayHand("Dealer", hand, score);
   }
 
@@ -86,7 +105,7 @@ public class EnglishView implements View {
 
   /**
    * Displays the winner of the game.
-
+   * 
    * @param dealerIsWinner True if the dealer is the winner.
    */
   public void displayGameOver(boolean dealerIsWinner) {

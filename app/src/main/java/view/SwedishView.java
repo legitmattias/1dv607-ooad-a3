@@ -12,6 +12,14 @@ public class SwedishView implements View {
     this.actionListener = actionListener;
   }
 
+  public void pause() {
+    try {
+      Thread.sleep(2000);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    }
+  }
+
   /**
    * Shows a welcome message.
    */
@@ -27,7 +35,7 @@ public class SwedishView implements View {
 
   /**
    * Returns pressed characters from the keyboard.
-
+   * 
    * @return the pressed character.
    */
   public int getInput() {
@@ -69,7 +77,7 @@ public class SwedishView implements View {
 
   /**
    * Displays a card.
-
+   * 
    * @param card The card to display.
    */
   public void displayCard(model.Card card) {
@@ -78,7 +86,7 @@ public class SwedishView implements View {
     } else {
       String[] colors = { "Hjärter", "Spader", "Ruter", "Klöver" };
       String[] values = { "två", "tre", "fyra", "fem", "sex", "sju", "åtta", "nio", "tio",
-                          "knekt", "dam", "kung", "ess" };
+          "knekt", "dam", "kung", "ess" };
       System.out.println("" + colors[card.getColor().ordinal()] + " " + values[card.getValue().ordinal()]);
     }
   }
@@ -93,7 +101,7 @@ public class SwedishView implements View {
 
   /**
    * Displays the winner of the game.
-
+   * 
    * @param dealerIsWinner True if the dealer is the winner.
    */
   public void displayGameOver(boolean dealerIsWinner) {

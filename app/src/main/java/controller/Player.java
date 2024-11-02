@@ -7,7 +7,7 @@ import view.View;
 /**
  * Scenario controller for playing the game.
  */
-public class Player implements GameActionListener {
+public class Player implements GameActionListener, CardDealtObserver {
   private Game game;
   private View view;
 
@@ -21,6 +21,12 @@ public class Player implements GameActionListener {
     this.game = game;
     this.view = view;
     view.setGameActionListener(this);
+    game.initializeObservers(this);
+  }
+
+  public void onCardDealt() {
+    view.pause();
+    updateView();
   }
 
 
@@ -38,7 +44,6 @@ public class Player implements GameActionListener {
   public boolean play() {
     view.displayWelcomeMessage();
     updateView();
-
     return view.getInputAndNotify();
   }
 
