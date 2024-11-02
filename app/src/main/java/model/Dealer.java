@@ -1,5 +1,8 @@
 package model;
 
+import controller.CardDealtObserver;
+import java.util.ArrayList;
+import java.util.List;
 import model.rules.EndGameStrategy;
 import model.rules.HitStrategy;
 import model.rules.NewGameStrategy;
@@ -15,10 +18,11 @@ public class Dealer extends Player implements DealsCards {
   private NewGameStrategy newGameRule;
   private HitStrategy hitRule;
   private EndGameStrategy endGameRule;
+  private List<CardDealtObserver> observers = new ArrayList<>();
 
   /**
    * Initializing constructor.
-   * 
+   *
    * @param rulesFactory A factory that creates the rules to use.
    */
   public Dealer(RulesFactory rulesFactory) {
@@ -26,6 +30,20 @@ public class Dealer extends Player implements DealsCards {
     newGameRule = rulesFactory.getNewGameRule();
     hitRule = rulesFactory.getHitRule();
     endGameRule = rulesFactory.getEndGameRule();
+  }
+
+  public void addObserver(CardDealtObserver observer) {
+    observers.add(observer);
+  }
+
+  public void removeObserver(CardDealtObserver observer) {
+    observers.remove(observer);
+  }
+
+  private void notifyCardDealt() {
+    for (CardDealtObserver observer : observers) {
+      observer.onCardDealt();
+    }
   }
 
   @Override
@@ -43,13 +61,13 @@ public class Dealer extends Player implements DealsCards {
       Card.Mutable card = deck.getCard();
       card.show(isShown);
       player.dealCard(card);
-      // TODO: Notify observers here
+      notifyCardDealt();
     }
   }
 
   /**
    * Starts a new game if the game is not currently under way.
-   * 
+   *
    * @param player The player to play agains.
    * @return True if the game could be started.
    */
@@ -65,7 +83,7 @@ public class Dealer extends Player implements DealsCards {
 
   /**
    * Gives the player one more card if possible. I.e. the player hits.
-   * 
+   *
    * @param player The player to give a card to.
    * @return true if the player could get a new card, false otherwise.
    */
@@ -91,7 +109,7 @@ public class Dealer extends Player implements DealsCards {
 
   /**
    * Checks if the game is over, i.e. the dealer can take no more cards.
-   * 
+   *
    * @return True if the game is over.
    */
   public boolean isGameOver() {
@@ -110,6 +128,7 @@ public class Dealer extends Player implements DealsCards {
     }
 
     showHand();
+    notifyCardDealt();
 
     while (hitRule.doHit(this)) {
       // If hit fails, return false

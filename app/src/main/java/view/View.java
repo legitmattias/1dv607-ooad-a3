@@ -31,6 +31,8 @@ public interface View {
    */
   void setGameActionListener(GameActionListener gameActionListener);
 
+  void pause();
+
   /**
    * Processes player input and notifies the game action listener of the selected action.
    * <p>
