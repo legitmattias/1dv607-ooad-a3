@@ -16,7 +16,7 @@ public class App {
   */
   public static void main(String[] args) {
     Game g = new Game();
-    View v = new EnglishView(); // new SwedishView();
+    View v = new SwedishView(); // new SwedishView();
     Player ctrl = new Player(g, v);
 
     while (ctrl.play()) {
