@@ -36,28 +36,30 @@ The book *Applying UML and Patterns* was a helpful guide throughout our work, in
 
 Below is a discussion of each requirement and how we implemented it in our solution.
 
-#### Requirement 1: Basic Playability
-We started by building and running the existing codebase to get a sense of its structure. Since the code was initially not playable, we identified components that needed improvements. Our focus was on creating a robust architecture that could handle various game rules and functionality without compromising flexibility.
+#### Requirement 1 and 2: Basic Playability and initial Class Diagram
+We began by building and running the existing codebase to familiarize ourselves with its structure and identify areas needing improvement. The initial code was not fully playable, so we analyzed the provided class diagram and source code to understand the existing design. Our primary focus was on creating a more robust architecture that could support various game rules and functionalities while maintaining flexibility and adhering to object-oriented principles.
 
-#### Requirement 2: Implementing the `stand` Operation
+By thoroughly studying the class structure, we pinpointed components that required enhancement, allowing us to set a solid foundation for implementing additional features and rules. 
+
+#### Requirement 3: Implementing the `stand` Operation
 For the `stand` operation, we followed the provided sequence diagram to ensure the operation was executed correctly. When the player chooses to stand, the `stand` operation initiates the dealer's turn and uses the active `HitStrategy` to determine if the dealer should draw more cards. This solution minimizes dependencies between classes and allows the strategy to be easily swapped if game rules change.
 
-#### Requirement 3: Removing Hidden Dependencies Between Controller and View
+#### Requirement 4: Removing Hidden Dependencies Between Controller and View
 Initially, we struggled to pinpoint the hidden dependency between the controller and view. After further analysis, we realized it stemmed from the tight coupling between input handling in the view and the specific methods it invoked in the controller. To resolve this, we introduced the `GameActionListener` interface, which enables the view to communicate with the controller without directly relying on specific methods. This approach improves modularity and reduces coupling, creating a cleaner separation between the view and controller.
 
-#### Requirement 4: Implementing a New Rule Variant for "Soft 17"
+#### Requirement 5: Implementing a New Rule Variant for "Soft 17"
 We implemented the "soft 17" rule by creating the `Soft17HitStrategy` class that implements the `HitStrategy` interface. Soft 17 means that the dealer should draw another card if they have a score of 17 with at least one ace valued at 11. We placed the logic for this rule in `Soft17HitStrategy` and used `RulesFactory` to configure which strategies are used in the game. This solution follows OCP (Open/Closed Principle), as we can add new strategies without altering existing code.
 
-#### Requirement 5: Flexible Strategy for Determining the Winner
+#### Requirement 6: Flexible Strategy for Determining the Winner
 To determine the winner in case of a tie, we created the `FavorPlayerEndGameStrategy`, which favors the player over the dealer if they have the same score. This strategy implements the `EndGameStrategy` interface and follows the same pattern as other strategies, allowing additional variants to be added without changing the logic in `Dealer`.
 
-#### Requirement 6: Refactoring Card Dealing Logic
+#### Requirement 7: Refactoring Card Dealing Logic
 We identified duplicated code for dealing cards in multiple classes. By creating an interface `DealsCards`, implemented by `Dealer`, we centralized this logic and reduced code duplication. The two methods `dealToDealer` and `dealToPlayer` handle the dealing without the classes using them needing to know specific implementation details, thus also removing the dependency to the `Deck` class in the strategies. This follows both the GRASP principles *High Cohesion* and *Low Coupling* as well as the SOLID principle *SRP* (Single Responsibility Principle).
 
-#### Requirement 7: Observer Pattern for Notifying the View of Card Deals
-To implement the requirement that views be notified of card deals, we used an `Observer` pattern where `Dealer` acts as the "publisher" and `EnglishView` and `SwedishView` act as "observers." Every time a card is dealt, the views receive a notification to update the screen and implement a pause. The pauses are controlled by an enum `PauseType`, which specifies the pause duration based on the event. This ensures that the model does not handle display-specific logic, increasing the separation between model and view.
+#### Requirement 8: Observer Pattern for Notifying the View of Card Deals
+To implement the requirement that views be notified of card deals, we used an `Observer` pattern where `Dealer` acts as the "publisher" and `Player` register itself as "observer". Every time a card is dealt, the `Player` receive a notification to update the screen through the `View` and implement a pause. The pauses are controlled by an enum `PauseType`, which specifies the pause duration based on the event. This ensures that the controller doesn't handle display-specific logic (like pause time), increasing the separation between controller and view.
 
-#### Requirement 8: Updating the Class Diagram
+#### Requirement 9: Updating the Class Diagram
 We updated the class diagram to reflect the current structure and changes made. The diagram now shows the `DealsCards` interface and its implementation in `Dealer` to handle card dealing in a way that reduces code duplication. We also added new strategy classes like `Soft17HitStrategy` and `FavorPlayerEndGameStrategy`, which use the strategy pattern to control both the dealer's card drawing and the game's ending logic. These additions provide flexibility and allow for future additions of new rules.
 
-The diagram also shows the observer pattern, where `Dealer` is the publisher and `View` (with `EnglishView` and `SwedishView` as implementations) acts as observers, enabling dynamic updates to the user interface when cards are dealt. The `Player` class functions as the controller and uses `GameActionListener` to handle player actions based on input, clearly separating player actions from the game engine. These changes contribute to increased flexibility and a clearer distribution of responsibilities in the code, making the game easier to maintain and extend.
+The diagram also shows the observer pattern, where `Dealer` is the publisher and `Player` (in controller)  acts as observer, enabling dynamic updates to the user interface (the `View`) when cards are dealt. The `Player` class functions as the controller and uses `GameActionListener` to handle player actions based on input, clearly separating player actions from the game engine. These changes contribute to increased flexibility and a clearer distribution of responsibilities in the code, making the game easier to maintain and extend.
