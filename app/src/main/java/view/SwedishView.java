@@ -53,7 +53,8 @@ public class SwedishView implements View {
    * Displays the input prompt in Swedish.
    */
   public void displayInputPrompt() {
-    System.out.println("\nTryck 'p' för att Spela, 'h' för att Ta kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+    System.out.println("\n"
+        + "Tryck 'p' för att Spela, 'h' för att Ta kort, 's' för att Stanna eller 'q' för att Avsluta\n");
   }
 
   /**
