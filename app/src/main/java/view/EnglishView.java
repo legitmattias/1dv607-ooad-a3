@@ -3,45 +3,62 @@ package view;
 import controller.GameActionListener;
 
 /**
- * Implements an english console view.
+ * Implements an English console view.
  */
 public class EnglishView implements View {
   private GameActionListener actionListener;
 
+  /**
+   * Registers a GameActionListener to handle user input actions.
+   *
+   * @param actionListener The GameActionListener to register.
+   */
   public void setGameActionListener(GameActionListener actionListener) {
     this.actionListener = actionListener;
   }
 
   /**
-   * Pauses the execution for a short period of time.
-   * This method causes the current thread to sleep for 2000 milliseconds (2
-   * seconds).
-   * If the thread is interrupted while sleeping, it will reset the interrupt
-   * status.
+   * Pauses the execution for the specified period.
+   *
+   * @param pauseType The type of pause - decides duration.
    */
-  public void pause() {
+  public void pause(PauseType pauseType) {
     try {
-      Thread.sleep(2000);
+      Thread.sleep(pauseType.getDuration());
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
     }
   }
 
   /**
-   * Shows a welcome message.
+   * Clears the console screen.
    */
-  public void displayWelcomeMessage() {
+  private void clearScreen() {
     for (int i = 0; i < 50; i++) {
       System.out.print("\n");
     }
+  }
+
+  /**
+   * Displays the initial welcome message. Should be called only once at the start of the game.
+   */
+  public void displayWelcomeMessage() {
+    clearScreen();
     System.out.println("Hello Black Jack World");
+    System.out.println("----------------------");
+  }
+
+  /**
+   * Displays the prompt for user input.
+   */
+  public void displayInputPrompt() {
     System.out.println("Type 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
   }
 
   /**
-   * Returns pressed characters from the keyboard.
-   * 
-   * @return the pressed character.
+   * Reads a single character input from the user.
+   *
+   * @return The pressed character as an integer.
    */
   public int getInput() {
     try {
@@ -56,9 +73,14 @@ public class EnglishView implements View {
     }
   }
 
+  /**
+   * Displays the input prompt and notifies the GameActionListener based on user input.
+   *
+   * @return true if the game should continue, false if it should quit.
+   */
   @Override
   public boolean getInputAndNotify() {
-    System.out.println("Type 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+    displayInputPrompt();
     int input = getInput();
     switch (input) {
       case 'p':
@@ -75,25 +97,46 @@ public class EnglishView implements View {
       default:
         break;
     }
-
     return true;
   }
 
+  /**
+   * Displays a single card's value and color.
+   *
+   * @param card The card to display.
+   */
   public void displayCard(model.Card card) {
     System.out.println("" + card.getValue() + " of " + card.getColor());
   }
 
+  /**
+   * Displays the player's hand and score.
+   *
+   * @param hand  The player's hand of cards.
+   * @param score The player's current score.
+   */
   public void displayPlayerHand(Iterable<model.Card> hand, int score) {
     displayHand("Player", hand, score);
   }
 
+  /**
+   * Clears the screen, then displays the dealer's hand and score.
+   *
+   * @param hand  The dealer's hand of cards.
+   * @param score The dealer's current score.
+   */
   public void displayDealerHand(Iterable<model.Card> hand, int score) {
-    for (int i = 0; i < 50; i++) {
-      System.out.print("\n");
-    }
+    clearScreen(); // Clear screen before each "frame".
     displayHand("Dealer", hand, score);
   }
 
+  /**
+   * Displays a hand of cards for a specified player and their score.
+   *
+   * @param name  The name of the player (e.g., "Player" or "Dealer").
+   * @param hand  The player's hand of cards.
+   * @param score The player's current score.
+   */
   private void displayHand(String name, Iterable<model.Card> hand, int score) {
     System.out.println(name + " Has: ");
     for (model.Card c : hand) {
@@ -104,17 +147,16 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays the winner of the game.
-   * 
-   * @param dealerIsWinner True if the dealer is the winner.
+   * Displays the game over message and the winner.
+   *
+   * @param dealerIsWinner True if the dealer won, false if the player won.
    */
   public void displayGameOver(boolean dealerIsWinner) {
-    System.out.println("GameOver: ");
+    System.out.println("Game Over:");
     if (dealerIsWinner) {
       System.out.println("Dealer Won!");
     } else {
       System.out.println("You Won!");
     }
-
   }
 }
