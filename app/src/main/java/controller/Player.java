@@ -12,11 +12,12 @@ public class Player implements GameActionListener, CardDealtObserver {
   private Game game;
   private View view;
   private boolean welcomeDisplayed = false;
+  private boolean gameStarted = false;
 
   /**
-     * Called when a card is dealt to the player.
-     * Updates the view and pauses the execution.
-     */
+   * Called when a card is dealt to the player.
+   * Updates the view and pauses the execution.
+   */
   Player(Game game, View view) {
     this.game = game;
     this.view = view;
@@ -31,25 +32,29 @@ public class Player implements GameActionListener, CardDealtObserver {
   }
 
   /**
-     * Handles the player's turn to play.
-     * Displays a welcome message if it hasn't been displayed yet, updates the view,
-     * and gets input from the player.
-     *
-     * @return true if the player wants to continue playing, false otherwise.
-     */
+   * Handles the player's turn to play.
+   * Displays a welcome message if it hasn't been displayed yet, updates the view,
+   * and gets input from the player.
+   *
+   * @return true if the player wants to continue playing, false otherwise.
+   */
   public boolean play() {
     if (!welcomeDisplayed) {
       view.displayWelcomeMessage();
       view.pause(PauseType.WELCOME);
       welcomeDisplayed = true;
     }
-    updateView();
+
+    boolean canHit = game.getPlayerScore() < 21;
+    view.displayInputPrompt(!gameStarted || game.isGameOver(), canHit);
+
     return view.getInputAndNotify();
   }
 
   @Override
   public void onNewGame() {
     game.newGame();
+    gameStarted = true;
   }
 
   @Override

@@ -40,7 +40,8 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays the initial welcome message. Should be called only once at the start of the game.
+   * Displays the initial welcome message. Should be called only once at the start
+   * of the game.
    */
   public void displayWelcomeMessage() {
     clearScreen();
@@ -49,10 +50,23 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays the prompt for user input.
+   * Displays an input prompt based on the current game state and player’s ability
+   * to hit.
+   *
+   * @param isGameOver true if the game is over and a new game can be started,
+   *                   false otherwise.
+   * @param canHit     true if the player can take additional cards (score is
+   *                   below 21), false if the player cannot hit.
    */
-  public void displayInputPrompt() {
-    System.out.println("\nType 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+  @Override
+  public void displayInputPrompt(boolean isGameOver, boolean canHit) {
+    if (isGameOver) {
+      System.out.println("\nType 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+    } else if (canHit) {
+      System.out.println("\nType 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+    } else {
+      System.out.println("\nType 's' to Stand or 'q' to Quit\n");
+    }
   }
 
   /**
@@ -74,13 +88,13 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays the input prompt and notifies the GameActionListener based on user input.
+   * Displays the input prompt and notifies the GameActionListener based on user
+   * input.
    *
    * @return true if the game should continue, false if it should quit.
    */
   @Override
   public boolean getInputAndNotify() {
-    displayInputPrompt();
     int input = getInput();
     switch (input) {
       case 'p':

@@ -45,16 +45,28 @@ public class SwedishView implements View {
    */
   public void displayWelcomeMessage() {
     clearScreen();
-    System.out.println("Hej Black Jack Världen");
+    System.out.println("Hej Black Jack-världen");
     System.out.println("----------------------");
   }
 
   /**
-   * Displays the input prompt in Swedish.
+   * Displays an input prompt based on the game state and player’s ability to hit.
+   *
+   * @param isGameOver true if the game is over and a new game can be started,
+   *                   false otherwise.
+   * @param canHit     true if the player can take additional cards (score is
+   *                   below 21), false if the player cannot hit.
    */
-  public void displayInputPrompt() {
-    System.out.println("\n"
-        + "Tryck 'p' för att Spela, 'h' för att Ta kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+  @Override
+  public void displayInputPrompt(boolean isGameOver, boolean canHit) {
+    if (isGameOver) {
+      System.out
+          .println("\nSkriv 'p' för att Spela, 'h' för att Ta Kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+    } else if (canHit) {
+      System.out.println("\nSkriv 'h' för att Ta Kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+    } else {
+      System.out.println("\nSkriv 's' för att Stanna eller 'q' för att Avsluta\n");
+    }
   }
 
   /**
@@ -83,7 +95,6 @@ public class SwedishView implements View {
    */
   @Override
   public boolean getInputAndNotify() {
-    displayInputPrompt();
     int input = getInput();
     switch (input) {
       case 'p':
