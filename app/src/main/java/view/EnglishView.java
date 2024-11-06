@@ -52,7 +52,7 @@ public class EnglishView implements View {
    * Displays the prompt for user input.
    */
   public void displayInputPrompt() {
-    System.out.println("Type 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+    System.out.println("\nType 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
   }
 
   /**
