@@ -40,7 +40,8 @@ public class SwedishView implements View {
   }
 
   /**
-   * Displays the initial welcome message in Swedish. Should be called only once at the start of the game.
+   * Displays the initial welcome message in Swedish. Should be called only once
+   * at the start of the game.
    */
   public void displayWelcomeMessage() {
     clearScreen();
@@ -52,7 +53,7 @@ public class SwedishView implements View {
    * Displays the input prompt in Swedish.
    */
   public void displayInputPrompt() {
-    System.out.println("Tryck 'p' för att Spela, 'h' för att Ta kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+    System.out.println("\nTryck 'p' för att Spela, 'h' för att Ta kort, 's' för att Stanna eller 'q' för att Avsluta\n");
   }
 
   /**
@@ -74,7 +75,8 @@ public class SwedishView implements View {
   }
 
   /**
-   * Displays the input prompt and notifies the GameActionListener based on user input.
+   * Displays the input prompt and notifies the GameActionListener based on user
+   * input.
    *
    * @return true if the game should continue, false if it should quit.
    */
@@ -133,7 +135,7 @@ public class SwedishView implements View {
    * @param score The dealer's current score.
    */
   public void displayDealerHand(Iterable<model.Card> hand, int score) {
-    clearScreen();  // Clear screen before each "frame".
+    clearScreen(); // Clear screen before each "frame".
     displayHand("Croupier", hand, score);
   }
 
