@@ -1,9 +1,9 @@
 # A3
 
-**Group Assignment 3 (Grade 2)**
-Course: 1DV607 - Object-Oriented Analysis and Design
-Submitted by: Mattias Ubbesen, Alex Söderberg, and Alex Lindström
-Date: 2024-11-06
+**Group Assignment 3 (Grade 2)**  
+Course: 1DV607 - Object-Oriented Analysis and Design  
+Submitted by: Mattias Ubbesen, Alex Söderberg, and Alex Lindström  
+Date: 2024-11-06  
 
 ## Reflections on Assignment 3: Blackjack Game
 
