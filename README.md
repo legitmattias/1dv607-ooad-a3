@@ -37,7 +37,7 @@ The book *Applying UML and Patterns* was a helpful guide throughout our work, in
 Below is a discussion of each requirement and how we implemented it in our solution.
 
 #### Requirement 1 and 2: Basic Playability and initial Class Diagram
-We began by building and running the existing codebase to familiarize ourselves with its structure and identify areas needing improvement. The initial code was not fully playable, so we analyzed the provided class diagram and source code to understand the existing design. Our primary focus was on creating a more robust architecture that could support various game rules and functionalities while maintaining flexibility and adhering to object-oriented principles.
+We started by building and running the existing codebase to get a sense of its structure. The initial code was not fully playable, so we analyzed the provided class diagram and source code to understand the existing design. Our primary focus was on creating a more robust architecture that could support various game rules and functionalities while maintaining flexibility and adhering to object-oriented principles.
 
 By thoroughly studying the class structure, we pinpointed components that required enhancement, allowing us to set a solid foundation for implementing additional features and rules. 
 
