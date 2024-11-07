@@ -1,6 +1,7 @@
 package model;
 
 import controller.CardDealtObserver;
+import model.rules.RuleDisplayVisitor;
 import model.rules.EndGameStrategy;
 import model.rules.HitStrategy;
 import model.rules.NewGameStrategy;
@@ -26,6 +27,12 @@ public class Game {
     // Initialize dealer with the chosen strategies
     this.dealer = new Dealer(newGameStrategy, hitStrategy, endGameStrategy);
     player = new Player();
+  }
+
+  public void acceptRuleVisitor(RuleDisplayVisitor visitor) {
+    dealer.getNewGameRule().accept(visitor);
+    dealer.getHitRule().accept(visitor);
+    dealer.getEndGameRule().accept(visitor);
   }
 
   public void initializeObservers(CardDealtObserver observer) {
