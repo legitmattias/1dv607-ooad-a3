@@ -1,6 +1,7 @@
 package controller;
 
 import model.Game;
+import model.rules.RuleDisplayVisitor;
 import view.PauseType;
 import view.View;
 
@@ -53,6 +54,16 @@ public class Player implements GameActionListener, CardDealtObserver {
 
   @Override
   public void onNewGame() {
+    RuleDisplayVisitor visitor = new RuleDisplayVisitor();
+
+    // Accept the visitor and retrieve rule descriptions
+    game.acceptRuleVisitor(visitor);
+
+    // Display active rules before starting a new game
+    view.displayActiveRules(visitor.getRuleNames());
+    view.pause(PauseType.INFO);
+
+    // Then, start the new game
     game.newGame();
     gameStarted = true;
   }

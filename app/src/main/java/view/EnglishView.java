@@ -39,6 +39,11 @@ public class EnglishView implements View {
     }
   }
 
+  @Override
+  public void displayActiveRules(String ruleNames) {
+    System.out.println("Active Rules: " + ruleNames);
+  }
+
   /**
    * Displays the initial welcome message. Should be called only once at the start
    * of the game.

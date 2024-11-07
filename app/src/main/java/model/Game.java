@@ -4,6 +4,7 @@ import controller.CardDealtObserver;
 import model.rules.EndGameStrategy;
 import model.rules.HitStrategy;
 import model.rules.NewGameStrategy;
+import model.rules.RuleDisplayVisitor;
 import model.rules.RulesFactory;
 
 /**
@@ -28,6 +29,23 @@ public class Game {
     player = new Player();
   }
 
+  /**
+   * Accepts a RuleVisitor to visit the game's strategies.
+   *
+   * @param visitor The RuleVisitor to accept.
+   */
+  public void acceptRuleVisitor(RuleDisplayVisitor visitor) {
+    dealer.getNewGameRule().accept(visitor);
+    dealer.getHitRule().accept(visitor);
+    dealer.getEndGameRule().accept(visitor);
+  }
+
+  /**
+   * Initializes the observers for the game.
+   * This method sets up the necessary observers to monitor game events.
+   *
+   * @param observer The observer to be added to the game.
+   */
   public void initializeObservers(CardDealtObserver observer) {
     dealer.addObserver(observer);
   }

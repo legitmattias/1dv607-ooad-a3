@@ -20,4 +20,8 @@ class AmericanNewGameStrategy implements NewGameStrategy {
 
     return true;
   }
+
+  public void accept(RuleVisitor visitor) {
+    visitor.visit(this);
+  }
 }
