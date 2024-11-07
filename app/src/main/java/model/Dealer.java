@@ -22,14 +22,26 @@ public class Dealer extends Player implements DealsCards {
   /**
    * Initializing constructor.
    *
-   * @param newGameRule   The strategy to start a new game.
-   * @param hitRule       The strategy to determine if the dealer should hit.
-   * @param endGameRule   The strategy to determine the game's end condition.
+   * @param newGameRule The strategy to start a new game.
+   * @param hitRule     The strategy to determine if the dealer should hit.
+   * @param endGameRule The strategy to determine the game's end condition.
    */
   public Dealer(NewGameStrategy newGameRule, HitStrategy hitRule, EndGameStrategy endGameRule) {
     this.newGameRule = newGameRule;
     this.hitRule = hitRule;
     this.endGameRule = endGameRule;
+  }
+
+  public NewGameStrategy getNewGameRule() {
+    return newGameRule;
+  }
+
+  public HitStrategy getHitRule() {
+    return hitRule;
+  }
+
+  public EndGameStrategy getEndGameRule() {
+    return endGameRule;
   }
 
   public void addObserver(CardDealtObserver observer) {

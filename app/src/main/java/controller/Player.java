@@ -3,6 +3,7 @@ package controller;
 import model.Game;
 import view.PauseType;
 import view.View;
+import model.rules.RuleDisplayVisitor;
 
 /**
  * The Player class represents a player in the game.
@@ -53,6 +54,15 @@ public class Player implements GameActionListener, CardDealtObserver {
 
   @Override
   public void onNewGame() {
+    RuleDisplayVisitor visitor = new RuleDisplayVisitor();
+
+    // Accept the visitor and retrieve rule descriptions
+    game.acceptRuleVisitor(visitor);
+
+    // Display active rules before starting a new game
+    view.displayActiveRules(visitor.getRuleNames());
+
+    // Then, start the new game
     game.newGame();
     gameStarted = true;
   }
