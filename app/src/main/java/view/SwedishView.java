@@ -39,6 +39,11 @@ public class SwedishView implements View {
     }
   }
 
+  @Override
+  public void displayActiveRules(String ruleNames) {
+    System.out.println("Aktiva Regler: " + ruleNames);
+  }
+
   /**
    * Displays the initial welcome message in Swedish. Should be called only once
    * at the start of the game.
