@@ -18,4 +18,8 @@ class InternationalNewGameStrategy implements NewGameStrategy {
 
     return true;
   }
+
+  public void accept(RuleVisitor visitor) {
+    visitor.visit(this);
+  }
 }

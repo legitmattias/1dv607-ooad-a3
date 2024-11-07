@@ -18,4 +18,8 @@ public class BasicEndGameStrategy implements EndGameStrategy {
     }
     return dealer.calcScore() >= player.calcScore();
   }
+
+  public void accept(RuleVisitor visitor) {
+    visitor.visit(this);
+  }
 }
