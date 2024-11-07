@@ -61,6 +61,7 @@ public class Player implements GameActionListener, CardDealtObserver {
 
     // Display active rules before starting a new game
     view.displayActiveRules(visitor.getRuleNames());
+    view.pause(PauseType.INFO);
 
     // Then, start the new game
     game.newGame();
