@@ -1,53 +1,22 @@
 package view;
 
-import controller.GameActionListener;
-
 /**
  * Implements an English console view.
  */
-public class EnglishView implements View {
-  private GameActionListener actionListener;
+public class EnglishView extends AbstractView {
 
   /**
-   * Registers a GameActionListener to handle user input actions.
-   *
-   * @param actionListener The GameActionListener to register.
+   * {@inheritDoc}
    */
-  public void setGameActionListener(GameActionListener actionListener) {
-    this.actionListener = actionListener;
-  }
-
-  /**
-   * Pauses the execution for the specified period.
-   *
-   * @param pauseType The type of pause - decides duration.
-   */
-  public void pause(PauseType pauseType) {
-    try {
-      Thread.sleep(pauseType.getDuration());
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    }
-  }
-
-  /**
-   * Clears the console screen.
-   */
-  private void clearScreen() {
-    for (int i = 0; i < 50; i++) {
-      System.out.print("\n");
-    }
-  }
-
   @Override
   public void displayActiveRules(String ruleNames) {
     System.out.println("Active Rules: " + ruleNames);
   }
 
   /**
-   * Displays the initial welcome message. Should be called only once at the start
-   * of the game.
+   * {@inheritDoc}
    */
+  @Override
   public void displayWelcomeMessage() {
     clearScreen();
     System.out.println("Hello Black Jack World");
@@ -55,13 +24,7 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays an input prompt based on the current game state and player’s ability
-   * to hit.
-   *
-   * @param isGameOver true if the game is over and a new game can be started,
-   *                   false otherwise.
-   * @param canHit     true if the player can take additional cards (score is
-   *                   below 21), false if the player cannot hit.
+   * {@inheritDoc}
    */
   @Override
   public void displayInputPrompt(boolean isGameOver, boolean canHit) {
@@ -75,88 +38,35 @@ public class EnglishView implements View {
   }
 
   /**
-   * Reads a single character input from the user.
-   *
-   * @return The pressed character as an integer.
-   */
-  public int getInput() {
-    try {
-      int c = System.in.read();
-      while (c == '\r' || c == '\n') {
-        c = System.in.read();
-      }
-      return c;
-    } catch (java.io.IOException e) {
-      System.out.println("" + e);
-      return 0;
-    }
-  }
-
-  /**
-   * Displays the input prompt and notifies the GameActionListener based on user
-   * input.
-   *
-   * @return true if the game should continue, false if it should quit.
+   * {@inheritDoc}
    */
   @Override
-  public boolean getInputAndNotify() {
-    int input = getInput();
-    switch (input) {
-      case 'p':
-        actionListener.onNewGame();
-        break;
-      case 'h':
-        actionListener.onHit();
-        break;
-      case 's':
-        actionListener.onStand();
-        break;
-      case 'q':
-        return false;
-      default:
-        break;
-    }
-    return true;
-  }
-
-  /**
-   * Displays a single card's value and color.
-   *
-   * @param card The card to display.
-   */
   public void displayCard(model.Card card) {
     System.out.println("" + card.getValue() + " of " + card.getColor());
   }
 
   /**
-   * Displays the player's hand and score.
-   *
-   * @param hand  The player's hand of cards.
-   * @param score The player's current score.
+   * {@inheritDoc}
    */
+  @Override
   public void displayPlayerHand(Iterable<model.Card> hand, int score) {
     displayHand("Player", hand, score);
   }
 
   /**
-   * Clears the screen, then displays the dealer's hand and score.
-   *
-   * @param hand  The dealer's hand of cards.
-   * @param score The dealer's current score.
+   * {@inheritDoc}
    */
+  @Override
   public void displayDealerHand(Iterable<model.Card> hand, int score) {
     clearScreen(); // Clear screen before each "frame".
     displayHand("Dealer", hand, score);
   }
 
   /**
-   * Displays a hand of cards for a specified player and their score.
-   *
-   * @param name  The name of the player (e.g., "Player" or "Dealer").
-   * @param hand  The player's hand of cards.
-   * @param score The player's current score.
+   * {@inheritDoc}
    */
-  private void displayHand(String name, Iterable<model.Card> hand, int score) {
+  @Override
+  protected void displayHand(String name, Iterable<model.Card> hand, int score) {
     System.out.println(name + " Has: ");
     for (model.Card c : hand) {
       displayCard(c);
@@ -166,10 +76,9 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays the game over message and the winner.
-   *
-   * @param dealerIsWinner True if the dealer won, false if the player won.
+   * {@inheritDoc}
    */
+  @Override
   public void displayGameOver(boolean dealerIsWinner) {
     System.out.println("Game Over:");
     if (dealerIsWinner) {
