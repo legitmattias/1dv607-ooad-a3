@@ -1,9 +1,9 @@
 package controller;
 
 import model.Game;
+import model.rules.RuleDisplayVisitor;
 import view.PauseType;
 import view.View;
-import model.rules.RuleDisplayVisitor;
 
 /**
  * The Player class represents a player in the game.

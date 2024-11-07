@@ -13,10 +13,11 @@ public interface View {
   void displayWelcomeMessage();
 
   /**
-     * Displays the active rules at the start of a new game.
-     * @param ruleNames a string representing the names of active rules.
-     */
-    void displayActiveRules(String ruleNames);
+   * Displays the active rules at the start of a new game.
+   *
+   * @param ruleNames a string representing the names of active rules.
+   */
+  void displayActiveRules(String ruleNames);
 
   /**
    * Returns pressed characters from the keyboard.
