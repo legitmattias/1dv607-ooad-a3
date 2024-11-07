@@ -6,7 +6,6 @@ import java.util.List;
 import model.rules.EndGameStrategy;
 import model.rules.HitStrategy;
 import model.rules.NewGameStrategy;
-import model.rules.RulesFactory;
 
 /**
  * Represents a dealer player that handles the deck of cards and runs the game
@@ -23,13 +22,14 @@ public class Dealer extends Player implements DealsCards {
   /**
    * Initializing constructor.
    *
-   * @param rulesFactory A factory that creates the rules to use.
+   * @param newGameRule   The strategy to start a new game.
+   * @param hitRule       The strategy to determine if the dealer should hit.
+   * @param endGameRule   The strategy to determine the game's end condition.
    */
-  public Dealer(RulesFactory rulesFactory) {
-
-    newGameRule = rulesFactory.getNewGameRule();
-    hitRule = rulesFactory.getHitRule();
-    endGameRule = rulesFactory.getEndGameRule();
+  public Dealer(NewGameStrategy newGameRule, HitStrategy hitRule, EndGameStrategy endGameRule) {
+    this.newGameRule = newGameRule;
+    this.hitRule = hitRule;
+    this.endGameRule = endGameRule;
   }
 
   public void addObserver(CardDealtObserver observer) {
@@ -68,7 +68,7 @@ public class Dealer extends Player implements DealsCards {
   /**
    * Starts a new game if the game is not currently under way.
    *
-   * @param player The player to play agains.
+   * @param player The player to play against.
    * @return True if the game could be started.
    */
   public boolean newGame(Player player) {
@@ -82,7 +82,7 @@ public class Dealer extends Player implements DealsCards {
   }
 
   /**
-   * Gives the player one more card if possible. I.e. the player hits.
+   * Gives the player one more card if possible. I.e., the player hits.
    *
    * @param player The player to give a card to.
    * @return true if the player could get a new card, false otherwise.
@@ -100,7 +100,7 @@ public class Dealer extends Player implements DealsCards {
   /**
    * Checks if the dealer is the winner compared to a player.
    *
-   * @param player The player to check agains.
+   * @param player The player to check against.
    * @return True if the dealer is the winner, false if the player is the winner.
    */
   public boolean isDealerWinner(Player player) {
@@ -108,19 +108,18 @@ public class Dealer extends Player implements DealsCards {
   }
 
   /**
-   * Checks if the game is over, i.e. the dealer can take no more cards.
+   * Checks if the game is over, i.e., the dealer can take no more cards.
    *
    * @return True if the game is over.
    */
   public boolean isGameOver() {
-    if (deck != null && hitRule.doHit(this) != true) {
-      return true;
-    }
-    return false;
+    return deck != null && !hitRule.doHit(this);
   }
 
   /**
-   * The player has choosen to take no more cards, it is the dealers turn.
+   * The player has chosen to take no more cards, so it is the dealer's turn.
+   *
+   * @return True if the dealer's turn was successfully played to completion.
    */
   public boolean stand() {
     if (deck == null) {
@@ -131,7 +130,6 @@ public class Dealer extends Player implements DealsCards {
     notifyCardDealt();
 
     while (hitRule.doHit(this)) {
-      // If hit fails, return false
       if (!hit(this)) {
         return false;
       }
