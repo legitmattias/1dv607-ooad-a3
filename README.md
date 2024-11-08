@@ -2,7 +2,7 @@
 
 **Group Assignment 3 (Grade 3)**  
 Course: 1DV607 - Object-Oriented Analysis and Design  
-Submitted by: Mattias Ubbesen, Alex Söderberg, and Alex Lindström  
+Submitted by: Mattias Ubbesen (mu222cu), Alex Söderberg (as228gc), and Alex Lindström (al223gv)  
 Date: 2024-11-08  
 
 ---
