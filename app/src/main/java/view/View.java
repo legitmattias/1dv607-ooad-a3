@@ -31,13 +31,12 @@ public interface View {
   void pause(PauseType pauseType);
 
   /**
-   * Gets input from the user and notifies the registered listeners.
-   * This method waits for user input and then triggers the appropriate action
-   * based on the input received.
+   * Retrieves the player's action based on input from the user.
    *
-   * @return The action chosen by the user.
+   * @return the {@link ActionEnum} corresponding to the user's input.
+   * @throws IllegalArgumentException if the input is not one of the expected characters ('p', 'h', 's', 'q').
    */
-  ActionEnum getInputAndNotify();
+  ActionEnum getPlayerAction() throws IllegalArgumentException;
 
   /**
    * Displays a card.

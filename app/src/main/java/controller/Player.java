@@ -48,8 +48,8 @@ public class Player implements CardDealtObserver {
     boolean canHit = game.getPlayerScore() < 21;
     view.displayInputPrompt(!gameStarted || game.isGameOver(), canHit);
 
-    ActionEnum action = view.getInputAndNotify();
-    if (action != null) {
+    try {
+      ActionEnum action = view.getPlayerAction();
       switch (action) {
         case PLAY:
           game.newGame();
@@ -66,6 +66,8 @@ public class Player implements CardDealtObserver {
         default:
           break;
       }
+    } catch (IllegalArgumentException e) {
+      // Ignoring invalid input; user will be prompted again.
     }
     return true;
   }

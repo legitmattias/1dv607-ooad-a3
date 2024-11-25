@@ -76,14 +76,10 @@ public class SwedishView implements View {
   }
 
   /**
-   * Gets input from the user and notifies the registered GameActionListener.
-   * This method waits for user input and then triggers the appropriate action
-   * based on the input received.
-   *
-   * @return true if the user wants to continue playing, false otherwise.
+   * {@inheritDoc}
    */
   @Override
-  public ActionEnum getInputAndNotify() {
+  public ActionEnum getPlayerAction() throws IllegalArgumentException {
     int input = getInput();
     switch (input) {
       case 'p':
@@ -95,7 +91,7 @@ public class SwedishView implements View {
       case 'q':
         return ActionEnum.QUIT;
       default:
-        return null;
+        throw new IllegalArgumentException("Invalid player action selected.");
     }
   }
 
