@@ -1,7 +1,5 @@
 package view;
 
-import controller.GameActionListener;
-
 /**
  * Encapsulates the generic view functionality.
  */
@@ -30,46 +28,16 @@ public interface View {
    */
   void displayInputPrompt(boolean isGameOver, boolean canHit);
 
-  /**
-   * Sets the game action listener to handle game events such as new game, hit,
-   * and stand actions.
-   * <p>
-   * This method registers a {@code GameActionListener} that will respond to game
-   * actions.
-   * The listener's methods are called whenever corresponding game events occur,
-   * allowing
-   * external classes to handle these events and update the game state or view
-   * accordingly.
-   * </p>
-   *
-   * @param gameActionListener the {@code GameActionListener} to register for
-   *                           handling game events
-   */
-  void setGameActionListener(GameActionListener gameActionListener);
-
   void pause(PauseType pauseType);
 
   /**
-   * Processes player input and notifies the game action listener of the selected
-   * action.
-   * <p>
-   * This method captures player input and executes the corresponding game action
-   * by
-   * invoking methods on the registered {@code GameActionListener}:
-   * <ul>
-   * <li>{@code 'p'} starts a new game by calling {@code onNewGame}.</li>
-   * <li>{@code 'h'} adds a card to the player's hand by calling
-   * {@code onHit}.</li>
-   * <li>{@code 's'} completes the player's turn by calling {@code onStand}.</li>
-   * <li>{@code 'q'} quits the game, and the method returns {@code false} to
-   * indicate the end of the game.</li>
-   * </ul>
-   * </p>
+   * Gets input from the user and notifies the registered listeners.
+   * This method waits for user input and then triggers the appropriate action
+   * based on the input received.
    *
-   * @return {@code true} if the game should continue; {@code false} if the game
-   *         should end.
+   * @return The action chosen by the user.
    */
-  boolean getInputAndNotify();
+  ActionEnum getInputAndNotify();
 
   /**
    * Displays a card.

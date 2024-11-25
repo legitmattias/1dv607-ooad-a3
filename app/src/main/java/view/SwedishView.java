@@ -1,21 +1,9 @@
 package view;
 
-import controller.GameActionListener;
-
 /**
  * Implements a Swedish console view.
  */
 public class SwedishView implements View {
-  private GameActionListener actionListener;
-
-  /**
-   * Registers a GameActionListener to handle user input actions.
-   *
-   * @param actionListener The GameActionListener to register.
-   */
-  public void setGameActionListener(GameActionListener actionListener) {
-    this.actionListener = actionListener;
-  }
 
   /**
    * Pauses the execution for the specified period.
@@ -88,30 +76,27 @@ public class SwedishView implements View {
   }
 
   /**
-   * Displays the input prompt and notifies the GameActionListener based on user
-   * input.
+   * Gets input from the user and notifies the registered GameActionListener.
+   * This method waits for user input and then triggers the appropriate action
+   * based on the input received.
    *
-   * @return true if the game should continue, false if it should quit.
+   * @return true if the user wants to continue playing, false otherwise.
    */
   @Override
-  public boolean getInputAndNotify() {
+  public ActionEnum getInputAndNotify() {
     int input = getInput();
     switch (input) {
       case 'p':
-        actionListener.onNewGame();
-        break;
+        return ActionEnum.PLAY;
       case 'h':
-        actionListener.onHit();
-        break;
+        return ActionEnum.HIT;
       case 's':
-        actionListener.onStand();
-        break;
+        return ActionEnum.STAND;
       case 'q':
-        return false;
+        return ActionEnum.QUIT;
       default:
-        break;
+        return null;
     }
-    return true;
   }
 
   /**
