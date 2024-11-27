@@ -1,6 +1,7 @@
 package controller;
 
 import model.Game;
+import view.ActionEnum;
 import view.PauseType;
 import view.View;
 
@@ -8,7 +9,7 @@ import view.View;
  * The Player class represents a player in the game.
  * It handles the player's actions and interactions with the game.
  */
-public class Player implements GameActionListener, CardDealtObserver {
+public class Player implements CardDealtObserver {
   private Game game;
   private View view;
   private boolean welcomeDisplayed = false;
@@ -21,7 +22,6 @@ public class Player implements GameActionListener, CardDealtObserver {
   Player(Game game, View view) {
     this.game = game;
     this.view = view;
-    view.setGameActionListener(this);
     game.initializeObservers(this);
   }
 
@@ -48,23 +48,28 @@ public class Player implements GameActionListener, CardDealtObserver {
     boolean canHit = game.getPlayerScore() < 21;
     view.displayInputPrompt(!gameStarted || game.isGameOver(), canHit);
 
-    return view.getInputAndNotify();
-  }
-
-  @Override
-  public void onNewGame() {
-    game.newGame();
-    gameStarted = true;
-  }
-
-  @Override
-  public void onHit() {
-    game.hit();
-  }
-
-  @Override
-  public void onStand() {
-    game.stand();
+    try {
+      ActionEnum action = view.getPlayerAction();
+      switch (action) {
+        case PLAY:
+          game.newGame();
+          gameStarted = true;
+          break;
+        case HIT:
+          game.hit();
+          break;
+        case STAND:
+          game.stand();
+          break;
+        case QUIT:
+          return false;
+        default:
+          break;
+      }
+    } catch (IllegalArgumentException e) {
+      // Ignoring invalid input; user will be prompted again.
+    }
+    return true;
   }
 
   private void updateView() {
