@@ -1,25 +1,66 @@
 package view;
 
 /**
- * Implements an english console view.
+ * Implements an English console view.
  */
 public class EnglishView implements View {
 
   /**
-   * Shows a welcome message.
+   * Pauses the execution for the specified period.
+   *
+   * @param pauseType The type of pause - decides duration.
    */
-  public void displayWelcomeMessage() {
-    for (int i = 0; i < 50; i++) {
-      System.out.print("\n");
+  public void pause(PauseType pauseType) {
+    try {
+      Thread.sleep(pauseType.getDuration());
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
     }
-    System.out.println("Hello Black Jack World");
-    System.out.println("Type 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
   }
 
   /**
-   * Returns pressed characters from the keyboard.
+   * Clears the console screen.
+   */
+  private void clearScreen() {
+    for (int i = 0; i < 50; i++) {
+      System.out.print("\n");
+    }
+  }
 
-   * @return the pressed character.
+  /**
+   * Displays the initial welcome message. Should be called only once at the start
+   * of the game.
+   */
+  public void displayWelcomeMessage() {
+    clearScreen();
+    System.out.println("Hello Black Jack World");
+    System.out.println("----------------------");
+  }
+
+  /**
+   * Displays an input prompt based on the current game state and player’s ability
+   * to hit.
+   *
+   * @param isGameOver true if the game is over and a new game can be started,
+   *                   false otherwise.
+   * @param canHit     true if the player can take additional cards (score is
+   *                   below 21), false if the player cannot hit.
+   */
+  @Override
+  public void displayInputPrompt(boolean isGameOver, boolean canHit) {
+    if (isGameOver) {
+      System.out.println("\nType 'p' to Play, 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+    } else if (canHit) {
+      System.out.println("\nType 'h' to Hit, 's' to Stand or 'q' to Quit\n");
+    } else {
+      System.out.println("\nType 's' to Stand or 'q' to Quit\n");
+    }
+  }
+
+  /**
+   * Reads a single character input from the user.
+   *
+   * @return The pressed character as an integer.
    */
   public int getInput() {
     try {
@@ -34,18 +75,63 @@ public class EnglishView implements View {
     }
   }
 
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public ActionEnum getPlayerAction() throws IllegalArgumentException {
+    int input = getInput();
+    switch (input) {
+      case 'p':
+        return ActionEnum.PLAY;
+      case 'h':
+        return ActionEnum.HIT;
+      case 's':
+        return ActionEnum.STAND;
+      case 'q':
+        return ActionEnum.QUIT;
+      default:
+        throw new IllegalArgumentException("Invalid player action selected.");
+    }
+  }
+
+  /**
+   * Displays a single card's value and color.
+   *
+   * @param card The card to display.
+   */
   public void displayCard(model.Card card) {
     System.out.println("" + card.getValue() + " of " + card.getColor());
   }
 
+  /**
+   * Displays the player's hand and score.
+   *
+   * @param hand  The player's hand of cards.
+   * @param score The player's current score.
+   */
   public void displayPlayerHand(Iterable<model.Card> hand, int score) {
     displayHand("Player", hand, score);
   }
 
+  /**
+   * Clears the screen, then displays the dealer's hand and score.
+   *
+   * @param hand  The dealer's hand of cards.
+   * @param score The dealer's current score.
+   */
   public void displayDealerHand(Iterable<model.Card> hand, int score) {
+    clearScreen(); // Clear screen before each "frame".
     displayHand("Dealer", hand, score);
   }
 
+  /**
+   * Displays a hand of cards for a specified player and their score.
+   *
+   * @param name  The name of the player (e.g., "Player" or "Dealer").
+   * @param hand  The player's hand of cards.
+   * @param score The player's current score.
+   */
   private void displayHand(String name, Iterable<model.Card> hand, int score) {
     System.out.println(name + " Has: ");
     for (model.Card c : hand) {
@@ -56,17 +142,16 @@ public class EnglishView implements View {
   }
 
   /**
-   * Displays the winner of the game.
-
-   * @param dealerIsWinner True if the dealer is the winner.
+   * Displays the game over message and the winner.
+   *
+   * @param dealerIsWinner True if the dealer won, false if the player won.
    */
   public void displayGameOver(boolean dealerIsWinner) {
-    System.out.println("GameOver: ");
+    System.out.println("Game Over:");
     if (dealerIsWinner) {
       System.out.println("Dealer Won!");
     } else {
       System.out.println("You Won!");
     }
-
   }
 }

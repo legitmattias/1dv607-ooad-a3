@@ -1,5 +1,7 @@
 package model;
 
+import controller.CardDealtObserver;
+
 /**
  * Represents the entirety of the game. Acts as a Facade to the model.
  */
@@ -14,6 +16,10 @@ public class Game {
   public Game() {
     dealer = new Dealer(new model.rules.RulesFactory());
     player = new Player();
+  }
+
+  public void initializeObservers(CardDealtObserver observer) {
+    dealer.addObserver(observer);
   }
 
   /**
@@ -58,8 +64,7 @@ public class Game {
    * @return True if the dealer has the initiaive.
    */
   public boolean stand() {
-    // TODO: implement me
-    return false;
+    return dealer.stand();
   }
 
   /**

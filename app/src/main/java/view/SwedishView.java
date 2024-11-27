@@ -6,22 +6,61 @@ package view;
 public class SwedishView implements View {
 
   /**
-   * Shows a welcome message.
+   * Pauses the execution for the specified period.
+   *
+   * @param pauseType pauseType The type of pause - decides duration.
    */
-  public void displayWelcomeMessage() {
-    for (int i = 0; i < 50; i++) {
-      System.out.print("\n");
+  public void pause(PauseType pauseType) {
+    try {
+      Thread.sleep(pauseType.getDuration());
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
     }
-
-    System.out.println("Hej Black Jack Världen");
-    System.out.println("----------------------");
-    System.out.println("Skriv 'p' för att Spela, 'h' för nytt kort, 's' för att stanna 'q' för att avsluta\n");
   }
 
   /**
-   * Returns pressed characters from the keyboard.
+   * Clears the console screen.
+   */
+  private void clearScreen() {
+    for (int i = 0; i < 50; i++) {
+      System.out.print("\n");
+    }
+  }
 
-   * @return the pressed character.
+  /**
+   * Displays the initial welcome message in Swedish. Should be called only once
+   * at the start of the game.
+   */
+  public void displayWelcomeMessage() {
+    clearScreen();
+    System.out.println("Hej Black Jack-världen");
+    System.out.println("----------------------");
+  }
+
+  /**
+   * Displays an input prompt based on the game state and player’s ability to hit.
+   *
+   * @param isGameOver true if the game is over and a new game can be started,
+   *                   false otherwise.
+   * @param canHit     true if the player can take additional cards (score is
+   *                   below 21), false if the player cannot hit.
+   */
+  @Override
+  public void displayInputPrompt(boolean isGameOver, boolean canHit) {
+    if (isGameOver) {
+      System.out
+          .println("\nSkriv 'p' för att Spela, 'h' för att Ta Kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+    } else if (canHit) {
+      System.out.println("\nSkriv 'h' för att Ta Kort, 's' för att Stanna eller 'q' för att Avsluta\n");
+    } else {
+      System.out.println("\nSkriv 's' för att Stanna eller 'q' för att Avsluta\n");
+    }
+  }
+
+  /**
+   * Reads a single character input from the user.
+   *
+   * @return The pressed character as an integer.
    */
   public int getInput() {
     try {
@@ -37,8 +76,28 @@ public class SwedishView implements View {
   }
 
   /**
-   * Displays a card.
+   * {@inheritDoc}
+   */
+  @Override
+  public ActionEnum getPlayerAction() throws IllegalArgumentException {
+    int input = getInput();
+    switch (input) {
+      case 'p':
+        return ActionEnum.PLAY;
+      case 'h':
+        return ActionEnum.HIT;
+      case 's':
+        return ActionEnum.STAND;
+      case 'q':
+        return ActionEnum.QUIT;
+      default:
+        throw new IllegalArgumentException("Invalid player action selected.");
+    }
+  }
 
+  /**
+   * Displays a single card's value and color in Swedish.
+   *
    * @param card The card to display.
    */
   public void displayCard(model.Card card) {
@@ -47,39 +106,59 @@ public class SwedishView implements View {
     } else {
       String[] colors = { "Hjärter", "Spader", "Ruter", "Klöver" };
       String[] values = { "två", "tre", "fyra", "fem", "sex", "sju", "åtta", "nio", "tio",
-                          "knekt", "dam", "kung", "ess" };
+          "knekt", "dam", "kung", "ess" };
       System.out.println("" + colors[card.getColor().ordinal()] + " " + values[card.getValue().ordinal()]);
     }
   }
 
+  /**
+   * Displays the player's hand and score in Swedish.
+   *
+   * @param hand  The player's hand of cards.
+   * @param score The player's current score.
+   */
   public void displayPlayerHand(Iterable<model.Card> hand, int score) {
     displayHand("Spelare", hand, score);
   }
 
+  /**
+   * Clears the screen, then displays the dealer's hand and score in Swedish.
+   *
+   * @param hand  The dealer's hand of cards.
+   * @param score The dealer's current score.
+   */
   public void displayDealerHand(Iterable<model.Card> hand, int score) {
+    clearScreen(); // Clear screen before each "frame".
     displayHand("Croupier", hand, score);
   }
 
   /**
-   * Displays the winner of the game.
-
-   * @param dealerIsWinner True if the dealer is the winner.
+   * Displays a hand of cards for a specified player and their score in Swedish.
+   *
+   * @param name  The name of the player (e.g., "Spelare" or "Croupier").
+   * @param hand  The player's hand of cards.
+   * @param score The player's current score.
    */
-  public void displayGameOver(boolean dealerIsWinner) {
-    System.out.println("Slut: ");
-    if (dealerIsWinner) {
-      System.out.println("Croupiern Vann!");
-    } else {
-      System.out.println("Du vann!");
-    }
-  }
-
   private void displayHand(String name, Iterable<model.Card> hand, int score) {
-    System.out.println(name + " Har: " + score);
+    System.out.println(name + " Har: ");
     for (model.Card c : hand) {
       displayCard(c);
     }
     System.out.println("Poäng: " + score);
     System.out.println("");
+  }
+
+  /**
+   * Displays the game over message and the winner in Swedish.
+   *
+   * @param dealerIsWinner True if the dealer won, false if the player won.
+   */
+  public void displayGameOver(boolean dealerIsWinner) {
+    System.out.println("Slut:");
+    if (dealerIsWinner) {
+      System.out.println("Croupiern Vann!");
+    } else {
+      System.out.println("Du vann!");
+    }
   }
 }
