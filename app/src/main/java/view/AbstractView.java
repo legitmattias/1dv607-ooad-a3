@@ -1,5 +1,9 @@
 package view;
 
+/**
+ * AbstractView provides common functionality for different views in the game.
+ * It implements the View interface and provides a method to pause execution.
+ */
 public abstract class AbstractView implements View {
 
   /**
@@ -42,13 +46,14 @@ public abstract class AbstractView implements View {
     }
   }
 
-/**
- * Prompts the player for an action and returns the action chosen by the player.
- * This method waits for the player to input their desired action and then returns
- * the corresponding action.
- *
- * @return The action chosen by the player.
- */
+  /**
+   * Prompts the player for an action and returns the action chosen by the player.
+   * This method waits for the player to input their desired action and then
+   * returns
+   * the corresponding action.
+   *
+   * @return The action chosen by the player.
+   */
   public ActionEnum getPlayerAction() throws IllegalArgumentException {
     int input = getInput();
     switch (input) {
@@ -64,7 +69,6 @@ public abstract class AbstractView implements View {
         throw new IllegalArgumentException("Invalid player action selected.");
     }
   }
-
 
   public abstract void displayActiveRules(String ruleNames);
 
