@@ -2,6 +2,7 @@ package controller;
 
 import model.Game;
 import model.rules.RuleDisplayVisitor;
+import view.ActionEnum;
 import view.PauseType;
 import view.View;
 
@@ -47,28 +48,33 @@ public class Player implements CardDealtObserver {
 
     boolean canHit = game.getPlayerScore() < 21;
     view.displayInputPrompt(!gameStarted || game.isGameOver(), canHit);
-
-    return view.getInputAndNotify();
-  }
-
-  @Override
-  public void onNewGame() {
-    RuleDisplayVisitor visitor = new RuleDisplayVisitor();
-    game.acceptRuleVisitor(visitor);
-    view.displayActiveRules(visitor.getRuleNames());
-    view.pause(PauseType.INFO);
-    game.newGame();
-    gameStarted = true;
-  }
-
-  @Override
-  public void onHit() {
-    game.hit();
-  }
-
-  @Override
-  public void onStand() {
-    game.stand();
+    
+    try {
+      ActionEnum action = view.getPlayerAction();
+      switch (action) {
+        case PLAY:
+        RuleDisplayVisitor visitor = new RuleDisplayVisitor();
+        game.acceptRuleVisitor(visitor);
+        view.displayActiveRules(visitor.getRuleNames());
+        view.pause(PauseType.INFO);
+        game.newGame();
+        gameStarted = true;
+        break;
+        case HIT:
+        game.hit();
+        break;
+        case STAND:
+        game.stand();
+        break;
+        case QUIT:
+        return false;
+        default:
+        break;
+      }
+    } catch (IllegalArgumentException e) {
+      // Ignoring invalid input; user will be prompted again.
+    }
+    return true;
   }
 
   private void updateView() {

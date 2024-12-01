@@ -1,18 +1,6 @@
 package view;
 
-import controller.GameActionListener;
-
 public abstract class AbstractView implements View {
-  private GameActionListener actionListener;
-
-  /**
-   * Registers a GameActionListener to handle user input actions.
-   *
-   * @param actionListener The GameActionListener to register.
-   */
-  public void setGameActionListener(GameActionListener actionListener) {
-    this.actionListener = actionListener;
-  }
 
   /**
    * Pauses the execution for the specified period.
@@ -54,32 +42,29 @@ public abstract class AbstractView implements View {
     }
   }
 
-  /**
-   * Displays the input prompt and notifies the GameActionListener based on user
-   * input.
-   *
-   * @return true if the game should continue, false if it should quit.
-   */
-  @Override
-  public boolean getInputAndNotify() {
+/**
+ * Prompts the player for an action and returns the action chosen by the player.
+ * This method waits for the player to input their desired action and then returns
+ * the corresponding action.
+ *
+ * @return The action chosen by the player.
+ */
+  public ActionEnum getPlayerAction() throws IllegalArgumentException {
     int input = getInput();
     switch (input) {
       case 'p':
-        actionListener.onNewGame();
-        break;
+        return ActionEnum.PLAY;
       case 'h':
-        actionListener.onHit();
-        break;
+        return ActionEnum.HIT;
       case 's':
-        actionListener.onStand();
-        break;
+        return ActionEnum.STAND;
       case 'q':
-        return false;
+        return ActionEnum.QUIT;
       default:
-        break;
+        throw new IllegalArgumentException("Invalid player action selected.");
     }
-    return true;
   }
+
 
   public abstract void displayActiveRules(String ruleNames);
 
