@@ -9,7 +9,7 @@ import view.View;
  * The Player class represents a player in the game.
  * It handles the player's actions and interactions with the game.
  */
-public class Player implements GameActionListener, CardDealtObserver {
+public class Player implements CardDealtObserver {
   private Game game;
   private View view;
   private boolean welcomeDisplayed = false;
@@ -22,7 +22,6 @@ public class Player implements GameActionListener, CardDealtObserver {
   Player(Game game, View view) {
     this.game = game;
     this.view = view;
-    view.setGameActionListener(this);
     game.initializeObservers(this);
   }
 
